@@ -1,4 +1,4 @@
-/*! `nlpplus` grammar built and tested with Highlight.js 11.12.0 */
+/*! `nlpplus` grammar built and tested with Highlight.js 11.13.0 */
 
 /*
 Language: NLP++
