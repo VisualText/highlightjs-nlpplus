@@ -1,4 +1,4 @@
-/*! `nlpplus-kbb` grammar built and tested with Highlight.js 11.12.0 */
+/*! `nlpplus-kbb` grammar built and tested with Highlight.js 11.13.0 */
 
 var hljsNlpplusKbb = (function () {
   'use strict';

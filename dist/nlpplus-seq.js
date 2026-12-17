@@ -1,4 +1,4 @@
-/*! `nlpplus-seq` grammar built and tested with Highlight.js 11.12.0 */
+/*! `nlpplus-seq` grammar built and tested with Highlight.js 11.13.0 */
 
 var hljsNlpplusSeq = (function () {
   'use strict';
