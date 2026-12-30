@@ -1,0 +1,10 @@
+@POST
+	L.con = G.count + 1;
+	S.text = N2.$text;
+	X3."two words" = L."from value";
+	G.list[0] = N2;
+	G.if = pnvar(N2, "pos");
+	N("pos", 2) = N2.pos;
+	"out.txt" << "L.con N2" << "\n"; # L.con
+@RULES
+_a [layer=(_b)] <- _xALPHA \. _xNUM @@

@@ -1,0 +1,10 @@
+<span class="hljs-meta">@POST</span>
+	<span class="hljs-variable language_">L</span>.<span class="hljs-property">con</span> = <span class="hljs-variable language_">G</span>.<span class="hljs-property">count</span> + <span class="hljs-number">1</span>;
+	<span class="hljs-variable language_">S</span>.<span class="hljs-property">text</span> = <span class="hljs-variable language_">N2</span>.<span class="hljs-property">$text</span>;
+	<span class="hljs-variable language_">X3</span>.<span class="hljs-string">&quot;two words&quot;</span> = <span class="hljs-variable language_">L</span>.<span class="hljs-string">&quot;from value&quot;</span>;
+	<span class="hljs-variable language_">G</span>.<span class="hljs-property">list</span>[<span class="hljs-number">0</span>] = <span class="hljs-variable language_">N2</span>;
+	<span class="hljs-variable language_">G</span>.<span class="hljs-property">if</span> = <span class="hljs-built_in">pnvar</span>(<span class="hljs-variable language_">N2</span>, <span class="hljs-string">&quot;pos&quot;</span>);
+	<span class="hljs-variable language_">N</span>(<span class="hljs-string">&quot;pos&quot;</span>, <span class="hljs-number">2</span>) = <span class="hljs-variable language_">N2</span>.<span class="hljs-property">pos</span>;
+	<span class="hljs-string">&quot;out.txt&quot;</span> &lt;&lt; <span class="hljs-string">&quot;L.con N2&quot;</span> &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>; <span class="hljs-comment"># L.con</span>
+<span class="hljs-meta">@RULES</span>
+<span class="hljs-type">_a</span> [<span class="hljs-attr">layer</span>=(<span class="hljs-type">_b</span>)] <span class="hljs-operator">&lt;-</span> <span class="hljs-variable constant_">_xALPHA</span> <span class="hljs-char escape_">\.</span> <span class="hljs-variable constant_">_xNUM</span> <span class="hljs-meta">@@</span>

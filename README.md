@@ -14,7 +14,7 @@ The grammar highlights:
 - rule rewrites (`_money <- ... @@`) and the modifiers on rule elements (`[opt]`, `[min=2 match=(...)]`)
 - node names (`_noun`) and the special node constants (`_xWILD`, `_xALPHA`, `_xCAP`, ...)
 - backslash-escaped literal characters in rules (`\.`, `\,`)
-- the variable accessors `N()`, `S()`, `X()`, `G()` and `L()`
+- the variables: `N("x", 2)`, `S("x")`, `X("x")`, `G("x")`, `L("x")`, and dot notation (`N2.x`, `L.x`, `L."two words"`)
 - calls to the engine's built-in functions and to user functions
 - `#` and `/* */` comments, strings and numbers
 
