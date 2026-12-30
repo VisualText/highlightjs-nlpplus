@@ -114,9 +114,28 @@ function nlpplus(hljs) {
 
   // N("x"), S("x"), X("x"), G("x"), L("x") reach node, semantic, context,
   // global and local variables.
+  // Dot notation says the same: L.con, N2.pos (N("pos", 2)), L."from value",
+  // and N2 alone (N(2)). Only N and X take a number.
   const ACCESSOR = {
-    scope: 'variable.language',
-    match: /\b[NSXGL](?=\s*\()/
+    variants: [
+      {
+        // The name is matched too, so that G.if holds no keyword.
+        match: [ /\b(?:[GSL]|[NX]\d*)/, /\./, /[A-Za-z_$][\w$]*/ ],
+        scope: { 1: 'variable.language', 3: 'property' }
+      },
+      {
+        scope: 'variable.language',
+        match: /\b(?:[GSL]|[NX]\d*)(?=\.")/
+      },
+      {
+        scope: 'variable.language',
+        match: /\b[NX]\d+\b(?!\s*\()/
+      },
+      {
+        scope: 'variable.language',
+        match: /\b[NSXGL](?=\s*\()/
+      }
+    ]
   };
 
   const BUILTIN_CALL = {
