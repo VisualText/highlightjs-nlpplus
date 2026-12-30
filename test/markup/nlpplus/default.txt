@@ -48,6 +48,12 @@ AddUniqueStr(L("con"), L("attr"), L("value")) {
 	}
 	while (L("i") < 10.5)
 		L("i")++;
+	for (L("i") = 0; L("i") < 3; L("i")++) {
+		if (L("i") == 1) continue;
+		break;
+	}
 	return 0;
 }
 @@DECL
+@RULES
+_wait <- wait for continue break @@
