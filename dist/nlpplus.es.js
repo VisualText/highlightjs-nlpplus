@@ -130,7 +130,12 @@ function nlpplus(hljs) {
 
   const KEYWORD = {
     scope: 'keyword',
-    match: new RegExp(`\\b(?:${STATEMENTS})\\b`)
+    // `for`, `break` and `continue` are common words in rules, where they are
+    // plain text. In code a `for` has a `(` after it and the others a `;`.
+    match: new RegExp(
+      `\\b(?:${anyCase('for')}(?=\\s*\\()|(?:${anyCase('break')}|${anyCase('continue')})(?=\\s*;)`
+      + `|(?!(?:${[ 'for', 'break', 'continue' ].map(anyCase).join('|')})\\b)(?:${STATEMENTS})\\b)`
+    )
   };
 
   // Any other call. The statements are excluded so `if (` and `while (` stay

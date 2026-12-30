@@ -55,3 +55,5 @@ AddUniqueStr(L("con"), L("attr"), L("value")) {
 	return 0;
 }
 @@DECL
+@RULES
+_wait <- wait for continue break @@
