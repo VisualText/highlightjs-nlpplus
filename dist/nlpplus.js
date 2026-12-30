@@ -129,11 +129,16 @@ var hljsNlpplus = (function () {
     // built-in addword), but the statements if/else/while/return are not, so the
     // grammar is case-sensitive and the keywords spell out both cases.
     const anyCase = (word) => word.replace(/[a-z]/g, (c) => `[${c}${c.toUpperCase()}]`);
-    const STATEMENTS = [ 'if', 'else', 'while', 'return' ].map(anyCase).join('|');
+    const STATEMENTS = [ 'if', 'else', 'while', 'for', 'break', 'continue', 'return' ].map(anyCase).join('|');
 
     const KEYWORD = {
       scope: 'keyword',
-      match: new RegExp(`\\b(?:${STATEMENTS})\\b`)
+      // `for`, `break` and `continue` are common words in rules, where they are
+      // plain text. In code a `for` has a `(` after it and the others a `;`.
+      match: new RegExp(
+        `\\b(?:${anyCase('for')}(?=\\s*\\()|(?:${anyCase('break')}|${anyCase('continue')})(?=\\s*;)`
+        + `|(?!(?:${[ 'for', 'break', 'continue' ].map(anyCase).join('|')})\\b)(?:${STATEMENTS})\\b)`
+      )
     };
 
     // Any other call. The statements are excluded so `if (` and `while (` stay
