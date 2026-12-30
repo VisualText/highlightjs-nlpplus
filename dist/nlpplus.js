@@ -129,7 +129,7 @@ var hljsNlpplus = (function () {
     // built-in addword), but the statements if/else/while/return are not, so the
     // grammar is case-sensitive and the keywords spell out both cases.
     const anyCase = (word) => word.replace(/[a-z]/g, (c) => `[${c}${c.toUpperCase()}]`);
-    const STATEMENTS = [ 'if', 'else', 'while', 'return' ].map(anyCase).join('|');
+    const STATEMENTS = [ 'if', 'else', 'while', 'for', 'break', 'continue', 'return' ].map(anyCase).join('|');
 
     const KEYWORD = {
       scope: 'keyword',
